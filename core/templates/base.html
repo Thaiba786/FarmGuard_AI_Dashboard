@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}FarmGuard{% endblock %}</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">🌾 FarmGuard</h1>
+      <nav class="nav">
+        <a href="{% url 'core:dashboard' %}">Dashboard</a>
+        <a href="{% url 'core:logs' %}">Logs</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container fadein">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2025 FarmGuard — Smart Agriculture AI Dashboard</div>
+  </footer>
+
+  <script src="{% static 'core/js/detect.js' %}"></script>
+</body>
+</html>

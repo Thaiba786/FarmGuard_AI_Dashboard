@@ -1,0 +1,9 @@
+
+<!doctype html>
+<html><body>
+<h1>Logs</h1>
+<pre id="logs"></pre>
+<script>
+fetch('/api/logs/').then(r=>r.json()).then(j=>{ document.getElementById('logs').innerText = JSON.stringify(j, null, 2); });
+</script>
+</body></html>

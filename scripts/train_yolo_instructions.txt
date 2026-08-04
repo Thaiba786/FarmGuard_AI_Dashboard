@@ -1,0 +1,20 @@
+
+YOLOv8 training instructions (Ultralytics)
+
+1. Prepare dataset in YOLO format (images + labels).
+   - Images in data/images/train and data/images/val
+   - Labels in data/labels/train and data/labels/val (each .txt contains: class x_center y_center width height normalized)
+
+2. Create data/data.yaml:
+   names: ['buffalo','pig','lion','tiger','wild_boar','elephant','deer','nilgai','monkey']
+   train: data/images/train
+   val: data/images/val
+
+3. Install ultralytics (and torch). Example CPU-only:
+   pip install ultralytics
+   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+4. Run training:
+   yolo task=detect mode=train model=yolov8n.pt data=data/data.yaml epochs=50 imgsz=640
+
+5. After training, copy the resulting best.pt to models_store/yolo_best.pt

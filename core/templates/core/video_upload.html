@@ -1,0 +1,20 @@
+<!-- templates/core/video_upload.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload video for multi-animal analysis (30 min prototype)</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="file" name="video" accept="video/*" required>
+  <button type="submit">Analyze</button>
+</form>
+
+{% if report %}
+  <h3>Report for {{ report.video }}</h3>
+  <p>Duration: {{ report.duration_s }}s</p>
+  <ul>
+  {% for r in report.summary %}
+    <li>{{ r.class }} — image hits: {{ r.image_count }}, audio hits: {{ r.audio_count }}, times: {{ r.image_times }} {{ r.audio_times }}</li>
+  {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

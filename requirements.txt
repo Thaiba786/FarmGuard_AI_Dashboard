@@ -1,0 +1,14 @@
+
+Django>=4.2
+djangorestframework
+pymongo
+ultralytics
+opencv-python
+numpy
+Pillow
+librosa
+soundfile
+pydub
+matplotlib
+torch
+torchaudio

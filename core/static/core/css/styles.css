@@ -1,0 +1,258 @@
+/* ===============================
+   🌿 FarmGuard — Agriculture Dashboard Theme
+   =============================== */
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(180deg, #e9f9ee 0%, #c7f3d6 50%, #e9f9ee 100%);
+  color: #0c3c1e;
+  margin: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* -------- Header -------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.4s ease;
+}
+
+.topbar:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.topbar h1 {
+  color: #117a37;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease;
+}
+
+.topbar h1:hover {
+  transform: scale(1.05);
+}
+
+.topbar nav a {
+  text-decoration: none;
+  color: #155e2b;
+  margin: 0 14px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.topbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #25b653;
+  transition: width 0.3s ease;
+}
+
+.topbar nav a:hover {
+  color: #0e8330;
+}
+
+.topbar nav a:hover::after {
+  width: 100%;
+}
+
+/* -------- Layout Grid -------- */
+.main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+  padding: 30px;
+  animation: fadeInPage 1.2s ease;
+}
+
+@keyframes fadeInPage {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* -------- Cards -------- */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 24px rgba(16, 84, 36, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(15, 64, 30, 0.12);
+}
+
+.card h2 {
+  color: #1b6531;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+/* -------- Video and Controls -------- */
+.camera-card video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  display: block;
+  box-shadow: 0 0 20px rgba(34, 139, 34, 0.3);
+}
+
+.controls {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* -------- Buttons -------- */
+.btn {
+  background: linear-gradient(135deg, #2f8a3b, #3ac44d);
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 5px;
+  box-shadow: 0 4px 12px rgba(47, 138, 59, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 18px rgba(47, 138, 59, 0.4);
+  background: linear-gradient(135deg, #3ac44d, #2f8a3b);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* -------- Result & Logs -------- */
+.result {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff, #f5fff8);
+  box-shadow: inset 0 0 6px rgba(0, 80, 0, 0.08);
+  min-height: 48px;
+  font-weight: 500;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.log-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.log-item {
+  background: rgba(240, 255, 245, 0.8);
+  border-radius: 8px;
+  margin: 6px 0;
+  padding: 8px;
+  font-size: 0.9rem;
+  animation: fadeSlide 0.8s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* -------- Audio Detection Page -------- */
+.audio-detect-container {
+  text-align: center;
+  padding: 3rem;
+  background: linear-gradient(145deg, #d7f5e3, #ebfff0);
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 700px;
+  box-shadow: 0 8px 20px rgba(25, 92, 38, 0.1);
+  animation: fadeInUp 1.2s ease;
+}
+
+.audio-detect-container h2 {
+  color: #1c7a3c;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.upload-label {
+  display: block;
+  margin: 14px 0;
+  font-weight: 500;
+  color: #2b7b3a;
+}
+
+/* -------- Footer -------- */
+.footer {
+  padding: 18px;
+  text-align: center;
+  color: #1d5b2d;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  font-size: 0.9rem;
+}
+
+/* -------- Scroll Animations -------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Reveal on scroll */
+.card, .audio-detect-container {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.8s ease-out;
+}
+.card.visible, .audio-detect-container.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* -------- Responsive -------- */
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    text-align: center;
+  }
+  .main-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  /* Button pulse feedback */
+.pulse {
+  animation: pulseAnim 0.4s ease;
+}
+@keyframes pulseAnim {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+}
